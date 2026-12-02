@@ -12,19 +12,10 @@ use TYPO3\CMS\Core\Security\ContentSecurityPolicy\UriValue;
 use TYPO3\CMS\Core\Type\Map;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
 
-/*
- * Frontend policy for sites with TYPO3's Content Security Policy enabled: the
- * widget script, its stylesheet and the feed requests come from Feedivo, the
- * images and videos from Feedivo's media host, the YouTube player from
- * youtube-nocookie.com. Without these mutations an enabled CSP blocks the
- * feed silently.
- */
 $origins = ['https://feedivo.de', 'https://cdn.feedivo.de'];
 try {
     $origins = GeneralUtility::makeInstance(ExtensionSettings::class)->cspOrigins();
 } catch (\Throwable) {
-    // Defaults above; the extension configuration is not readable this early
-    // in rare bootstrap situations.
 }
 
 $feedivo = array_map(static fn (string $origin): UriValue => new UriValue($origin), $origins);

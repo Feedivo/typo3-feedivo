@@ -10,8 +10,7 @@ use TYPO3\CMS\Core\Http\RequestFactory;
 /**
  * The three calls the extension makes to Feedivo: handshake (bind this site
  * with a connection ID, get the token and the public embed key), feed list
- * (with the token) and disconnect. Every response is the Feedivo envelope
- * {data, meta, errors}.
+ * (with the token) and disconnect.
  */
 final class FeedivoClient
 {
@@ -48,7 +47,9 @@ final class FeedivoClient
         ];
     }
 
-    /** @return array<int, array{id: string, name: string}> */
+    /**
+ * @return array<int, array{id: string, name: string}>
+ */
     public function feeds(string $token): array
     {
         $data = $this->request('GET', '/api/v1/feeds', ['headers' => $this->authHeaders($token)]);
@@ -61,7 +62,9 @@ final class FeedivoClient
         $this->request('POST', '/api/v1/typo3/disconnect', ['headers' => $this->authHeaders($token)]);
     }
 
-    /** @return array<string, string> */
+    /**
+ * @return array<string, string>
+ */
     private function authHeaders(string $token): array
     {
         return ['Authorization' => 'Bearer ' . $token];

@@ -1,6 +1,3 @@
-# New content element wizard entry for TYPO3 v12. From v13 on the wizard reads
-# the same data from TCA (group "special"); both definitions share the group,
-# so the element appears once.
 mod.wizards.newContentElement.wizardItems.special {
     elements.feedivo_feed {
         iconIdentifier = feedivo-feed

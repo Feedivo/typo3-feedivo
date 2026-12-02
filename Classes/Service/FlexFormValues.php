@@ -8,8 +8,7 @@ use TYPO3\CMS\Core\Service\FlexFormService;
 
 /**
  * Reads the feed of a content element from its FlexForm: the selected feed
- * wins, the manually entered ID is the fallback. Only a UUID-shaped value is
- * accepted — the value ends up in an HTML attribute the widget script reads.
+ * wins, the manually entered ID is the fallback.
  */
 final class FlexFormValues
 {
@@ -24,7 +23,9 @@ final class FlexFormValues
         return self::feedIdFromArray($this->flexFormService->convertFlexFormContentToArray($flexFormXml));
     }
 
-    /** @param array<string, mixed> $values Flat FlexForm values (FlexFormProcessor output). */
+    /**
+ * @param array<string, mixed> $values Flat FlexForm values (FlexFormProcessor output).
+ */
     public static function feedIdFromArray(array $values): string
     {
         foreach (['feed', 'feedIdManual'] as $field) {

@@ -50,9 +50,6 @@ $GLOBALS['TCA']['tt_content']['types'][$cType] = [
     ],
 ];
 
-// The FlexForm is attached per TYPO3 major version: v14 takes a single data
-// structure in columnsOverrides, v12/v13 the "*,<CType>" entry of the ds
-// array. Neither form works on the other side.
 $flexForm = 'FILE:EXT:feedivo/Configuration/FlexForms/Feed.xml';
 if ((new Typo3Version())->getMajorVersion() >= 14) {
     $GLOBALS['TCA']['tt_content']['types'][$cType]['columnsOverrides']['pi_flexform']['config']['ds'] = $flexForm;

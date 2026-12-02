@@ -13,9 +13,7 @@ use TYPO3\CMS\Frontend\ContentObject\DataProcessorInterface;
 
 /**
  * Gives the Fluid template what the widget container needs: the public embed
- * key of the connection and the feed of the element. The token never reaches
- * the template. Adds the widget script through the AssetCollector (once per
- * page, async, without CSP hash collection — the script is an external file).
+ * key of the connection and the feed of the element.
  */
 final class FeedivoProcessor implements DataProcessorInterface
 {

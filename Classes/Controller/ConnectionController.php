@@ -20,10 +20,8 @@ use TYPO3\CMS\Core\Site\SiteFinder;
 use TYPO3\CMS\Core\Type\ContextualFeedbackSeverity;
 
 /**
- * Backend module "Feedivo" (Site Management): enter the connection ID from
- * the Feedivo account, connect, see the feeds, disconnect. One connection per
- * installation. The POST actions arrive on the module route, which carries
- * the backend's request token.
+ * Backend module "Feedivo" (Site Management): enter the connection ID from the
+ * Feedivo account, connect, see the feeds, disconnect.
  */
 final class ConnectionController
 {
@@ -91,7 +89,9 @@ final class ConnectionController
         return $view->renderResponse('Connection/Index');
     }
 
-    /** @param array<string, mixed> $body */
+    /**
+ * @param array<string, mixed> $body
+ */
     private function connect(ServerRequestInterface $request, ModuleTemplate $view, array $body): void
     {
         $integrationId = trim((string) ($body['integrationId'] ?? ''));
@@ -131,9 +131,6 @@ final class ConnectionController
             try {
                 $this->client->disconnect($token);
             } catch (FeedivoClientException) {
-                // A revoked or unreachable token changes nothing: the local
-                // connection is removed either way, Feedivo shows the
-                // connection as pending once the site stops calling.
             }
         }
 
@@ -142,17 +139,13 @@ final class ConnectionController
         $this->flash($view, 'message.disconnected', ContextualFeedbackSeverity::INFO);
     }
 
-    /**
-     * Public address of the chosen site; a site without an absolute base
-     * (e.g. "/") falls back to the address the backend was called with.
-     */
+    /** Public address of the chosen site; a site without an absolute base (e.g. */
     private function siteUrl(ServerRequestInterface $request, string $siteIdentifier): string
     {
         $base = '';
         try {
             $base = (string) $this->siteFinder->getSiteByIdentifier($siteIdentifier)->getBase();
         } catch (\Throwable) {
-            // Unknown identifier: fall through to the request's own address.
         }
 
         if (preg_match('#^https?://#i', $base) !== 1) {

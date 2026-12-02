@@ -8,11 +8,7 @@ use Feedivo\Typo3\Service\Connection;
 use Feedivo\Typo3\Service\FeedivoClientException;
 use Feedivo\Typo3\Service\FeedList;
 
-/**
- * itemsProcFunc of the feed select in the content element: the connection's
- * feeds by name. Without a connection or with Feedivo unreachable the select
- * carries one explanatory entry instead of failing the form.
- */
+/** itemsProcFunc of the feed select in the content element: the connection's feeds by name. */
 final class FeedItems
 {
     public function __construct(
@@ -20,7 +16,9 @@ final class FeedItems
         private readonly FeedList $feedList,
     ) {}
 
-    /** @param array<string, mixed> $params */
+    /**
+ * @param array<string, mixed> $params
+ */
     public function items(array &$params): void
     {
         if (!$this->connection->isConnected()) {

@@ -8,8 +8,8 @@ use TYPO3\CMS\Core\Cache\CacheManager;
 use TYPO3\CMS\Core\Cache\Frontend\FrontendInterface;
 
 /**
- * Feeds of the connection, cached for a few minutes (cache `feedivo_feeds`)
- * so the feed select and the page module preview do not call Feedivo on every
+ * Feeds of the connection, cached for a few minutes (cache `feedivo_feeds`) so
+ * the feed select and the page module preview do not call Feedivo on every
  * form render.
  */
 final class FeedList

@@ -7,16 +7,15 @@ namespace Feedivo\Typo3\Service;
 use Feedivo\Typo3\Extension;
 use TYPO3\CMS\Core\Configuration\ExtensionConfiguration;
 
-/**
- * Typed access to the extension configuration (Admin Tools > Settings).
- * Missing or unreadable values fall back to the production defaults.
- */
+/** Typed access to the extension configuration (Admin Tools > Settings). */
 final class ExtensionSettings
 {
     private const DEFAULT_BASE_URL = 'https://feedivo.de';
     private const DEFAULT_ADDITIONAL_HOSTS = 'https://cdn.feedivo.de';
 
-    /** @var array<string, mixed>|null */
+    /**
+ * @var array<string, mixed>|null
+ */
     private ?array $values = null;
 
     public function __construct(private readonly ExtensionConfiguration $extensionConfiguration) {}
@@ -36,7 +35,9 @@ final class ExtensionSettings
         return $this->baseUrl() . '/assets/js/widget.js';
     }
 
-    /** @return array<int, string> Origins for the Content Security Policy, base URL included. */
+    /**
+ * @return array<int, string> Origins for the Content Security Policy, base URL included.
+ */
     public function cspOrigins(): array
     {
         $raw = (string) ($this->values()['additionalHosts'] ?? self::DEFAULT_ADDITIONAL_HOSTS);
@@ -56,7 +57,9 @@ final class ExtensionSettings
         return (bool) ($this->values()['verifyTls'] ?? true);
     }
 
-    /** @return array<string, mixed> */
+    /**
+ * @return array<string, mixed>
+ */
     private function values(): array
     {
         if ($this->values === null) {

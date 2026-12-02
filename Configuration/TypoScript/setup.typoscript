@@ -1,13 +1,3 @@
-# Content element "Feedivo feed": renders the widget container, the widget
-# script (added once per page by the data processor) fetches the feed from
-# Feedivo in the visitor's browser. Builds on lib.contentElement of
-# fluid_styled_content or of a theme.
-#
-# settings.layout names the Fluid layout around the element. The default is
-# the extension's own layout (frame and header like fluid_styled_content),
-# which works everywhere. A theme with its own content layout sets its name
-# here, e.g. `Content/Default` for the Core theme "Camino", so the element
-# renders inside the theme's wrapper with the theme's header.
 tt_content.feedivo_feed =< lib.contentElement
 tt_content.feedivo_feed {
     templateName = Feed
